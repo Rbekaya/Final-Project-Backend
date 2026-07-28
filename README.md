@@ -6,13 +6,15 @@ The project provides REST APIs for managing users, products, favorites, shopping
 
 The backend is built with Spring Boot and follows a layered architecture:
 
+```
 Controller → Service → Repository → Database
+```
 
 The backend communicates with a React frontend through REST API requests.
 
 ---
 
-## Features
+# Features
 
 - User registration and login
 - JWT authentication and authorization
@@ -30,9 +32,9 @@ The backend communicates with a React frontend through REST API requests.
 
 ---
 
-## Technologies
+# Technologies
 
-### Backend
+## Backend
 
 - Java 17
 - Spring Boot
@@ -44,7 +46,7 @@ The backend communicates with a React frontend through REST API requests.
 - H2 Database
 - Gradle
 
-### Tools
+## Tools
 
 - IntelliJ IDEA
 - Postman
@@ -52,11 +54,23 @@ The backend communicates with a React frontend through REST API requests.
 
 ---
 
-## Project Architecture
+# Project Architecture
 
 The project follows a layered architecture:
 
-### Controller Layer
+```
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+Database
+```
+
+---
+
+## Controller Layer
 
 Responsible for handling HTTP requests and returning responses.
 
@@ -68,15 +82,32 @@ Controllers:
 - OrderItemController
 - FavoritesController
 
+---
 
-### Service Layer
+## Service Layer
 
 Contains business logic, validation and communication between controllers and repositories.
 
+Responsibilities:
 
-### Repository Layer
+- User validation
+- Order management
+- Stock validation
+- Business rules implementation
+- Data processing
 
-Responsible for database operations using JdbcTemplate.
+---
+
+## Repository Layer
+
+Responsible for database operations.
+
+The project uses:
+
+- JdbcTemplate
+- Spring Data JPA
+
+for communication with the database.
 
 ---
 
@@ -86,7 +117,15 @@ The project uses H2 database with MySQL compatibility mode.
 
 Database configuration:
 
+```
+jdbc:h2:mem:testdb;MODE=MySQL
+```
+
 H2 Console:
+
+```
+http://localhost:8079/h2-console
+```
 
 ---
 
@@ -107,6 +146,7 @@ Fields:
 - phone
 - address
 
+---
 
 ## item
 
@@ -120,6 +160,7 @@ Fields:
 - price
 - stock_available
 
+---
 
 ## orders
 
@@ -134,6 +175,7 @@ Fields:
 - total_price
 - order_status
 
+---
 
 ## ordered_items
 
@@ -145,6 +187,7 @@ Fields:
 - item_id
 - quantity
 
+---
 
 ## favorites
 
@@ -161,21 +204,59 @@ Fields:
 
 ## User
 
+```
+POST   /api/user/public/register
+
+POST   /api/user/public/login
+
+GET    /api/user/validate
+```
+
 ---
 
 ## Items
+
+```
+GET    /api/item/public/all
+```
 
 ---
 
 ## Favorites
 
+```
+GET    /api/favorites/private/all
+
+POST   /api/favorites/private/add
+
+DELETE /api/favorites/private/remove
+```
+
 ---
 
 ## Orders
 
+```
+GET    /api/order/private/allOrders
+
+GET    /api/order/private/pending
+
+POST   /api/order/private/create
+
+PUT    /api/order/private/close
+```
+
 ---
 
 ## Cart / Order Items
+
+```
+POST   /api/cart/add
+
+PUT    /api/cart/updateQuantity
+
+DELETE /api/cart/remove
+```
 
 ---
 
@@ -183,11 +264,16 @@ Fields:
 
 The project uses JWT authentication.
 
-After successful login, the server returns a JWT token.
+Authentication flow:
 
-The token is sent with protected requests:
+1. User sends login credentials.
+2. Server validates user information.
+3. Server generates JWT token.
+4. Token is returned to the frontend.
+5. Frontend sends the token with protected requests.
+6. Spring Security validates the token using a custom JWT filter.
 
-Spring Security validates the token using a custom JWT filter.
+Protected endpoints require a valid JWT token.
 
 ---
 
@@ -196,6 +282,53 @@ Spring Security validates the token using a custom JWT filter.
 ## Clone repository
 
 ```bash
-git clone <repository-url>
-cd Final_Project_Backend
+git clone https://github.com/Rbekaya/Final-Project-Backend.git
+```
+
+## Navigate to project folder
+
+```bash
+cd Final-Project-Backend
+```
+
+## Run application
+
+Using Gradle:
+
+```bash
 ./gradlew bootRun
+```
+
+or on Windows:
+
+```bash
+gradlew bootRun
+```
+
+The server will run on:
+
+```
+http://localhost:8079
+```
+
+---
+
+# Frontend Repository
+
+Frontend application:
+
+```
+https://github.com/Rbekaya/Final-Project-Frontend.git
+```
+
+---
+
+# Author
+
+Rachel Bekaya
+
+Full Stack Developer
+
+Technologies:
+
+Java | Spring Boot | REST API | JWT | MySQL | React
