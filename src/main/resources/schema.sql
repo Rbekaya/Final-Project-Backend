@@ -1,0 +1,54 @@
+DROP TABLE IF EXISTS favorites;
+DROP TABLE IF EXISTS item;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS ordered_items;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users(
+ user_id INT PRIMARY KEY AUTO_INCREMENT,
+ first_name VARCHAR(100) NOT NULL DEFAULT '',
+ last_name VARCHAR(100) NOT NULL DEFAULT '',
+ user_name VARCHAR(100) NOT NULL UNIQUE ,
+ password VARCHAR(255) NOT NULL,
+ email VARCHAR(100) NOT NULL ,
+ phone VARCHAR(13) NOT NULL DEFAULT '',
+ address  VARCHAR(100) NOT NULL DEFAULT ''
+);
+
+CREATE TABLE orders(
+order_id INT PRIMARY KEY AUTO_INCREMENT,
+user_name VARCHAR(100) NOT NULL,
+order_date DATE NOT NULL,
+shipping_address VARCHAR(100) DEFAULT '',
+total_price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+order_status VARCHAR(50) DEFAULT 'PENDING',
+CONSTRAINT fk_users FOREIGN KEY (user_name) REFERENCES users(user_name) ON DELETE CASCADE
+
+);
+
+CREATE TABLE item(
+item_id INT PRIMARY KEY AUTO_INCREMENT,
+item_name VARCHAR(100) NOT NULL,
+photo_path VARCHAR(255) NOT NULL,
+price DECIMAL(10,2) NOT NULL,
+stock_available INT NOT NULL
+);
+
+CREATE TABLE ordered_items (
+order_id INT NOT NULL,
+item_id INT NOT NULL,
+quantity INT NOT NULL DEFAULT 1,
+
+PRIMARY KEY (order_id, item_id),
+CONSTRAINT fk_order FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
+CONSTRAINT fk_item_order FOREIGN KEY (item_id) REFERENCES item(item_id) ON DELETE CASCADE
+);
+
+CREATE TABLE favorites(
+user_name VARCHAR(100) NOT NULL,
+item_id INT NOT NULL,
+
+PRIMARY KEY(user_name,item_id),
+CONSTRAINT fkUsers FOREIGN KEY (user_name) REFERENCES users(user_name) ON DELETE CASCADE,
+CONSTRAINT fk_item FOREIGN KEY (item_id) REFERENCES item(item_id)
+);
